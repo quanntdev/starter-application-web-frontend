@@ -1,0 +1,14 @@
+@import '../../styles/variables.scss';
+
+.container {
+  text-align: center;
+  padding: $spacing-xxl;
+}
+
+.message {
+  margin-top: $spacing-md;
+  font-size: $font-size-lg;
+  color: $gray-700;
+  font-weight: 500;
+}
+

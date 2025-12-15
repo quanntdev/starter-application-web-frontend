@@ -1,0 +1,210 @@
+@import '../../styles/variables.scss';
+
+.section {
+  padding: 6rem 2rem;
+  background: $bg-dark;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(74, 158, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff 0%, $primary-color 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  @media (max-width: $breakpoint-tablet) {
+    font-size: 2rem;
+  }
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: #b0b0b0;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.platformCards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto 4rem;
+  }
+}
+
+.platformCard {
+  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  border: 1px solid rgba(74, 158, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(74, 158, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: $primary-color;
+    box-shadow: 0 20px 40px rgba(74, 158, 255, 0.2);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .platformIcon {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 10px 30px rgba(74, 158, 255, 0.4);
+    }
+  }
+}
+
+.platformIcon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, rgba(74, 158, 255, 0.2) 0%, rgba(74, 158, 255, 0.05) 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: $primary-color;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(74, 158, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.platformName {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.platformDesc {
+  font-size: 1rem;
+  color: #a0a0a0;
+  margin-bottom: 2rem;
+}
+
+.btnWindows,
+.btnMacos {
+  height: 50px;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  border: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  color: white !important;
+
+  &:hover {
+    transform: translateY(-3px) !important;
+  }
+
+  &:active {
+    transform: translateY(-1px) !important;
+  }
+}
+
+.btnWindows {
+  background: $primary-color !important;
+  box-shadow: 0 4px 15px rgba(74, 158, 255, 0.3) !important;
+
+  &:hover {
+    background: #357ABD !important;
+    box-shadow: 0 8px 25px rgba(74, 158, 255, 0.5) !important;
+  }
+}
+
+.btnMacos {
+  background: $bg-darker !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+
+  &:hover {
+    background: #2a2a2a !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4) !important;
+  }
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+  }
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.featureIcon {
+  color: $primary-color;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.featureText {
+  line-height: 1.5;
+}

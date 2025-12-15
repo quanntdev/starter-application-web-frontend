@@ -1,0 +1,48 @@
+@import '../../styles/variables.scss';
+
+.modal {
+  :global(.ant-modal-content) {
+    background: #1a1a1a;
+    border-radius: 24px;
+    border: 1px solid rgba(74, 158, 255, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  :global(.ant-modal-header) {
+    background: transparent;
+    border-bottom: none;
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  :global(.ant-modal-body) {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  :global(.ant-modal-close) {
+    color: #ffffff;
+    top: 1.5rem;
+    right: 1.5rem;
+    
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+.closeIcon {
+  font-size: 1.5rem;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 8px;
+
+  &:hover {
+    color: $primary-color;
+    background: rgba(74, 158, 255, 0.1);
+  }
+}
+

@@ -1,0 +1,211 @@
+@import '../../styles/variables.scss';
+
+.hero {
+  background: #000000;
+  padding: $spacing-xxl 0;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    min-height: auto;
+    padding: $spacing-xl 0;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-xxl;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: $breakpoint-desktop) {
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    text-align: center;
+  }
+}
+
+.content {
+  color: white;
+}
+
+.title {
+  font-size: $font-size-5xl;
+  font-weight: 700;
+  margin-bottom: $spacing-sm;
+  line-height: 1.2;
+  animation: fadeInUp 0.6s ease-out;
+
+  @media (max-width: $breakpoint-tablet) {
+    font-size: $font-size-4xl;
+  }
+}
+
+.subtitle {
+  font-size: $font-size-3xl;
+  font-weight: 600;
+  margin-bottom: $spacing-md;
+  opacity: 0.95;
+  animation: fadeInUp 0.6s ease-out 0.1s backwards;
+
+  @media (max-width: $breakpoint-tablet) {
+    font-size: $font-size-2xl;
+  }
+}
+
+.description {
+  font-size: $font-size-lg;
+  line-height: 1.8;
+  margin-bottom: $spacing-lg;
+  opacity: 0.9;
+  animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.6s ease-out 0.3s backwards;
+
+  @media (max-width: $breakpoint-desktop) {
+    justify-content: center;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+    }
+  }
+}
+
+.primaryBtn {
+  background: white !important;
+  color: #000000 !important;
+  border: none !important;
+  font-weight: 600;
+  height: 48px;
+  padding: 0 $spacing-lg !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+    background: #f5f5f5 !important;
+  }
+}
+
+.secondaryBtn {
+  background: transparent !important;
+  color: white !important;
+  border: 2px solid white !important;
+  font-weight: 600;
+  height: 48px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    transform: translateY(-2px);
+  }
+}
+
+.githubBtn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  font-weight: 600;
+  height: 48px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-2px);
+  }
+}
+
+.imageSection {
+  animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.imageSlider {
+  position: relative;
+  width: 100%;
+  padding-bottom: 75%;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-xl;
+  background: white;
+}
+
+.imageSlide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+
+  &.active {
+    opacity: 1;
+  }
+}
+
+.indicators {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-xs;
+  margin-top: $spacing-md;
+}
+
+.indicator {
+  width: 40px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &.activeIndicator {
+    background: white;
+    width: 60px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.7);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

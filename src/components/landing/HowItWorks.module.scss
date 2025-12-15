@@ -1,0 +1,272 @@
+@import '../../styles/variables.scss';
+
+.section {
+  padding: 6rem 2rem;
+  background: $bg-dark;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(74, 158, 255, 0.3) 20%, rgba(74, 158, 255, 0.3) 80%, transparent 100%);
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff 0%, $primary-color 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  @media (max-width: $breakpoint-tablet) {
+    font-size: 2rem;
+  }
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: #b0b0b0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.steps {
+  display: flex;
+  align-items: stretch; // Make all items same height
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
+.stepWrapper {
+  display: flex;
+  align-items: stretch; // Make step cards same height
+  flex: 1;
+  position: relative;
+  min-width: 0; // Allow flex items to shrink below their content size
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    align-items: center;
+  }
+
+  &:last-child {
+    .connector {
+      display: none;
+    }
+  }
+}
+
+.step {
+  text-align: center;
+  position: relative;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(74, 158, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  flex: 1;
+  width: 100%;
+  height: 360px; // Fixed height instead of min-height
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: $primary-color;
+    box-shadow: 0 20px 40px rgba(74, 158, 255, 0.2);
+
+    .iconWrapper {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 10px 30px rgba(74, 158, 255, 0.4);
+    }
+  }
+}
+
+.stepNumber {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: $primary-color;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(74, 158, 255, 0.4);
+  z-index: 3;
+  border: 3px solid $bg-dark;
+}
+
+.iconWrapper {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  flex-shrink: 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+.icon {
+  font-size: 2.5rem;
+  color: white;
+  z-index: 1;
+  position: relative;
+}
+
+.stepTitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.stepDesc {
+  color: #a0a0a0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  margin: 0 1rem;
+  z-index: 1;
+
+  @media (max-width: 992px) {
+    margin: 1rem 0;
+    transform: rotate(90deg);
+  }
+}
+
+.line {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, $primary-color 0%, rgba(74, 158, 255, 0.3) 100%);
+  border-radius: 2px;
+  position: relative;
+  animation: flow 2s ease-in-out infinite;
+
+  @media (max-width: 992px) {
+    width: 60px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+    animation: shimmer 2s ease-in-out infinite;
+  }
+}
+
+.arrow {
+  position: absolute;
+  right: -20px;
+  font-size: 1.5rem;
+  color: $primary-color;
+  animation: bounce 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(74, 158, 255, 0.5));
+
+  @media (max-width: 992px) {
+    right: -15px;
+  }
+}
+
+@keyframes flow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
